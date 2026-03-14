@@ -1,0 +1,196 @@
+/* fallout-dossier-pdf.css - Fallout "dossier" print theme (A4)
+   Intent: aged paper, condensed headings, typewriter body, subtle green accent.
+   Online fonts via Google Fonts.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600&family=Special+Elite&display=swap');
+
+:root {
+  --paper: #f3eed1; /* aged paper */
+  --ink: #1a1f1c; /* nearly-black */
+  --muted: #3a403c;
+
+  --pip: #1f7a3d; /* subtle Pip-Boy green accent */
+  --vault: #f2c14e; /* Vault-Tec-ish yellow (sparingly) */
+
+  --rule: rgba(26, 31, 28, 0.25);
+  --panel: rgba(31, 122, 61, 0.08);
+  --panel-2: rgba(242, 193, 78, 0.12);
+  --stamp: rgba(242, 193, 78, 0.2);
+}
+
+@page {
+  size: A4;
+  margin: 0;
+
+  /* Ensure no engine-provided running headers/footers */
+  @top-left { content: none }
+  @top-center { content: none }
+  @top-right { content: none }
+  @bottom-left { content: none }
+  @bottom-center { content: none }
+  @bottom-right { content: none }
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family:
+    'Special Elite', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    'Liberation Mono', monospace;
+  font-size: 11.5pt;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Replace @page margins with body padding so the paper color fills the page */
+body {
+  padding: 18mm 18mm 20mm 18mm;
+}
+
+/* Keep readable line length while letting the background bleed */
+body > * {
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Headings */
+h1,
+h2,
+h3 {
+  font-family:
+    'Oswald',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    Arial,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  margin: 1.2em 0 0.45em;
+}
+
+h1 {
+  font-size: 28pt;
+  text-align: center;
+  margin-top: 0.2em;
+  padding-bottom: 0.35em;
+  border-bottom: 2px solid var(--pip);
+}
+
+h2 {
+  font-size: 18pt;
+  border-left: 6px solid var(--pip);
+  padding-left: 10px;
+}
+
+h3 {
+  font-size: 14pt;
+  color: var(--muted);
+}
+
+/* Pagination friendliness */
+h2,
+h3 {
+  page-break-after: avoid;
+}
+
+p,
+li {
+  orphans: 2;
+  widows: 2;
+}
+
+ul,
+ol {
+  margin: 0.4em 0 0.9em 1.3em;
+}
+
+li {
+  margin: 0.2em 0;
+}
+
+hr {
+  border: 0;
+  border-top: 1px dashed var(--rule);
+  margin: 1.2em 0;
+}
+
+a {
+  color: var(--pip);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(31, 122, 61, 0.65);
+}
+
+a:visited {
+  color: var(--pip);
+}
+
+/* Blockquotes as "briefing box" */
+blockquote {
+  margin: 1em 0;
+  padding: 0.8em 0.9em;
+  background: var(--panel);
+  border-left: 6px solid var(--pip);
+}
+
+blockquote p {
+  margin: 0.4em 0;
+}
+
+/* Stamp-like emphasis */
+strong {
+  background: var(--stamp);
+  padding: 0.05em 0.2em;
+}
+
+code {
+  background: rgba(31, 122, 61, 0.1);
+  padding: 0.08em 0.28em;
+  border-radius: 3px;
+}
+
+pre {
+  background: rgba(26, 31, 28, 0.06);
+  border: 1px solid var(--rule);
+  padding: 0.9em;
+  overflow: auto;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  margin: 0.9em auto;
+  border: 1px solid var(--rule);
+  background: rgba(0, 0, 0, 0.02);
+  padding: 6px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.8em 0 1.2em;
+}
+
+th,
+td {
+  border: 1px solid var(--rule);
+  padding: 0.5em 0.6em;
+  vertical-align: top;
+}
+
+th {
+  background: var(--panel-2);
+  font-family: 'Oswald', system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
