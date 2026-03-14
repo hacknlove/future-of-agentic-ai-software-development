@@ -188,26 +188,38 @@ At the individual level, AI already makes a big difference - so much so that a s
 
 But on large projects that require many people, the impact is still mostly local: one person ships faster, while the team still coordinates the same way.
 
-What we are missing is team-level workflow design:
+What we are missing is team-level workflow design.
 
-- **Routing:** who work gets assigned to by default (human vs agent vs hybrid).
-- **Shared surfaces:** where outputs live so the team can see, review, and build on them (tickets, pull requests, CI reports, docs).
+Right now, AI sits behind individuals. People may write faster or review faster, but the team's coordination loop is largely unchanged. To make AI a first-class participant, we need two things that are explicit and shared:
+
+Routing and shared surfaces.
+
+Routing is about default ownership: when a unit of work enters the system, who picks it up first - a human, an agent, or a hybrid pair? Shared surfaces are where the outputs land so the team can actually review and build on them: tickets, pull requests, CI reports, docs.
+
+In other words:
+
+- **Routing:** default ownership and handoff rules (human vs agent vs hybrid).
+- **Shared surfaces:** visible, reviewable artifacts that fit existing governance (tickets, PRs, CI, docs).
+
+Here's what that looks like in practice.
+
+A ticket is created. By default, an agent drafts a plan and opens a PR. A human reviewer focuses on trade-offs and risk, while a CI triage agent summarizes failures directly on the PR. Depending on risk, either an E2E owner pushes it through, or a phase owner takes over the next lane.
 
 Before we jump to a target state, it's worth asking: **how is it going?** What is the world actually pulling toward right now, and why?
 
 == How is it going?
 
-The transition is already underway, but it is being pulled along two adoption gradients.
+The transition is already underway, but it is moving along two adoption paths.
 
-On one side, early adopters are disproportionately individuals experimenting solo. They optimize for *time-to-ship*, so the most demanded tools are the ones that help close an end-to-end loop: idea → plan → code → tests → pull request (or equivalent) → deploy.
+On one path, early adopters are disproportionately individuals experimenting solo. They optimize for *time-to-ship*, so the most demanded tools are the ones that help close an end-to-end loop: idea → plan → code → tests → pull request (or equivalent) → deploy.
 
 This **market pull is not proof of optimality**. It's proof of demand: early adopters buy what collapses the loop fastest.
 
 Teams, meanwhile, can't just optimize for speed. They also optimize for auditability, shared understanding, and blast-radius control.
 
-On the other side, teams adopt what can be shared.
+On the other path, teams adopt what can be shared.
 
-A useful pattern is **phase-specific agents** that slot into an existing workflow and leave shared artifacts:
+A useful pattern is **phase-specific agents** that slot into an existing workflow and leave auditable artifacts:
 
 - **PR review agent:** leaves review comments and suggested patches directly in the pull request.
 - **CI triage agent:** turns failing logs into a short diagnosis and next actions, posted to the PR or ticket.
