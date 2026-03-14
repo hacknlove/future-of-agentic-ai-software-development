@@ -184,11 +184,48 @@ One notable exception is code review: AI feedback often lives in a shared place 
 #pagebreak()
 == What's missing?
 
-At the individual level, AI already makes a big difference - so much so that a solo builder can sometimes ship an entire, non-trivial product with minimal help in very little time.
+AI already changes what a single builder can ship. But on large projects, the impact is still mostly local: individuals move faster while the team still coordinates the same way.
 
-But on large projects that require many people, the impact is still mostly local. What we are missing is team-level workflow design: shared routing and shared surfaces that make AI a first-class participant in how the team coordinates.
+What we are missing is workflow design at the team level: explicit ownership, shared artifacts, clear gates, and escalation paths. Without it, AI mostly accelerates individuals while leaving the team stuck with the same review bottlenecks and unclear ownership.
 
-In the following sections, we'll describe what I consider a target state: a workflow we can start building toward now - and that will likely become the default as incentives and tooling converge.
+Two simple mechanisms do most of the work:
+
+- *Routing rules*: who starts the work and how it hands off (human vs agent vs hybrid).
+- *Shared surfaces*: where artifacts land so they're visible and reviewable inside existing governance (tickets, PRs, CI, docs).
+
+A phase agent is just an agent that specializes in one workflow stage (review, CI triage, QA) and posts its output on those shared surfaces.
+
+Here’s what that looks like in practice.
+
+Example: a ticket is created with acceptance criteria and a rough risk tag (low/medium/high). By default, an agent proposes a plan and opens a small PR linked back to the ticket. A human reviewer focuses on trade-offs, scope, and failure modes; for high-risk work, the default rule is simple: no merge without explicit human sign-off. When CI fails, the failure is summarized directly on the PR. Based on risk, either an end-to-end owner carries it through, or a phase owner takes over the next step.
+
+== Where adoption is happening
+
+The transition is already underway, but it is moving along two adoption paths.
+
+Path 1 (solo builders): speed.
+
+Early adopters are disproportionately individuals experimenting solo. They optimize for *time-to-ship*, so the most demanded tools are the ones that help close an end-to-end loop: idea → plan → code → tests → pull request (or equivalent) → deploy.
+
+This **market pull is not proof of optimality**. It's proof of demand: early adopters buy what collapses the loop fastest.
+
+Path 2 (teams): governance and shareability.
+
+Teams can’t just optimize for speed. They also optimize for auditability, shared understanding, and blast-radius control - which is why adoption tends to favor tools that preserve accountability and fit existing approval structures.
+
+The split isn’t clean. Individuals also use phase agents, and teams also build end-to-end loops. The difference is what each environment optimizes for by default.
+
+A useful pattern is phase-specific agents that slot into an existing workflow and leave auditable artifacts:
+
+- **PR review agent:** leaves review comments and suggested patches directly in the pull request.
+- **CI triage agent:** turns failing logs into a short diagnosis and next actions, posted to the PR or ticket.
+- **QA agent:** converts acceptance criteria into runnable scenarios/tests, linked back to the ticket.
+
+So we get a hybrid present: end-to-end agent loops for speed on low-risk work, and phase-specific agents for coordination.
+
+The next step isn't one big flip to full automation. It's expanding the set of routing choices teams can treat as normal without increasing operational risk - for example, agent-first drafts that are allowed only for low-risk changes, or only within a scoped set of files.
+
+In the following sections, we'll describe a target state we can start building toward now - and how two operating modes can coexist depending on risk, work type, and team culture.
 
 == Future of AI in Software Development
 
@@ -202,7 +239,11 @@ This creates an in-between state: AI exists, but it often sits "behind" a person
 
 #image("./images/current-team-work.jpg", width: 75%)
 #pagebreak()
-In the vision we're building toward, that routing flips. Tasks go to AI by default, producing shared context while creating intermediate artifacts (plans, code, tests, reports), with the help of humans who step in to set direction, make trade-offs, and take responsibility.
+In the vision we're building toward, routing does not flip from human-led to agent-led all at once. Teams gradually add new default paths they can trust: agent-first for some classes of work, human-first for others, and hybrid by design for the rest.
+
+More tasks begin with an agent, but they don't disappear into a black box. They produce reviewable intermediate artifacts (plans, diffs, tests, reports). Humans step in to set direction, make trade-offs, and take responsibility - especially where the work is novel, ambiguous, or high-risk.
+
+The shift is less "humans stop editing" and more "humans stop starting from blank pages."
 
 #blockquote[
   *Assigned agent to the ticket*
@@ -210,10 +251,27 @@ In the vision we're building toward, that routing flips. Tasks go to AI by defau
   As soon as a ticket enters the project management system, an AI agent picks it up. That ticket agent stays with the ticket throughout its lifecycle, keeping context and coordinating work between humans and specialist agents as needed.
 ]
 
-In this target state, manual edits and interventions - with or without AI - become the exception, not the rule. The human role is to guide, oversee, and refine the work done by AI agents.
+The goal isn't zero manual work. It's default automation with explicit checkpoints and overrides.
+
+The human role is to guide, oversee, and refine the work done by AI agents.
 
 #image("./images/future-team-work.jpg", width: 75%)
 #pagebreak()
+
+=== Two operating modes: E2E owners vs Phase owners
+
+These modes coexist. The difference is where you draw the ownership boundary: at the ticket, or at the phase.
+
+1. *E2E owners (speed mode)*
+   - One person is accountable for the ticket outcome end-to-end.
+   - They coordinate agents to move the work from idea to deployment.
+   - Best for: small changes, clear requirements, low-to-medium risk.
+
+2. *Phase owners (reliability mode)*
+   - Ownership is split across workflow phases (spec, implementation, review, QA, release).
+   - Each phase owner uses specialized agents to maximize quality and consistency in that lane.
+   - Best for: high-risk systems, regulated environments, large teams, long-lived codebases.
+
 == Product Team
 
 #blockquote[
