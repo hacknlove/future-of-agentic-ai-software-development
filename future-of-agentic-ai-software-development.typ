@@ -184,24 +184,20 @@ One notable exception is code review: AI feedback often lives in a shared place 
 #pagebreak()
 == What's missing?
 
-At the individual level, AI already makes a big difference - so much so that a solo builder can sometimes ship a non-trivial prototype, tool, or feature with minimal human help.
+AI already changes what a single builder can ship. But on large projects, the impact is still mostly local: individuals move faster while the team still coordinates the same way.
 
-But on large projects that require many people, the impact is still mostly local: one person ships faster, while the team still coordinates the same way.
-
-What we are missing is workflow design at the team level: explicit ownership, shared artifacts, clear gates, and escalation paths. Without it, AI mostly makes individuals faster while leaving the team stuck with the same review bottlenecks and unclear ownership.
+What we are missing is workflow design at the team level: explicit ownership, shared artifacts, clear gates, and escalation paths. Without it, AI mostly accelerates individuals while leaving the team stuck with the same review bottlenecks and unclear ownership.
 
 Two simple mechanisms do most of the work:
 
 - *Routing rules*: who starts the work and how it hands off (human vs agent vs hybrid).
 - *Shared surfaces*: where artifacts land so they're visible and reviewable inside existing governance (tickets, PRs, CI, docs).
 
+A phase agent is just an agent that specializes in one workflow stage (review, CI triage, QA) and posts its output on those shared surfaces.
+
 Here’s what that looks like in practice.
 
-Example: a ticket is created with acceptance criteria and a rough risk tag (low/medium/high). By default, an agent proposes a plan and opens a small PR linked back to the ticket.
-
-A human reviewer focuses on trade-offs, scope, and failure modes. For high-risk work, the default rule is simple: no merge without explicit human sign-off.
-
-When CI fails, the failure is summarized directly on the PR. Based on risk, either an end-to-end owner carries it through, or a phase owner takes over the next step.
+Example: a ticket is created with acceptance criteria and a rough risk tag (low/medium/high). By default, an agent proposes a plan and opens a small PR linked back to the ticket. A human reviewer focuses on trade-offs, scope, and failure modes; for high-risk work, the default rule is simple: no merge without explicit human sign-off. When CI fails, the failure is summarized directly on the PR. Based on risk, either an end-to-end owner carries it through, or a phase owner takes over the next step.
 
 == Where adoption is happening
 
@@ -218,8 +214,6 @@ Path 2 (teams): governance and shareability.
 Teams can’t just optimize for speed. They also optimize for auditability, shared understanding, and blast-radius control - which is why adoption tends to favor tools that preserve accountability and fit existing approval structures.
 
 The split isn’t clean. Individuals also use phase agents, and teams also build end-to-end loops. The difference is what each environment optimizes for by default.
-
-A phase agent specializes in one workflow stage (review, CI triage, QA) and posts its output as a shared artifact.
 
 A useful pattern is phase-specific agents that slot into an existing workflow and leave auditable artifacts:
 
