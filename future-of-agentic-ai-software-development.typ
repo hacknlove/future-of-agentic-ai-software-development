@@ -188,7 +188,27 @@ At the individual level, AI already makes a big difference - so much so that a s
 
 But on large projects that require many people, the impact is still mostly local. What we are missing is team-level workflow design: shared routing and shared surfaces that make AI a first-class participant in how the team coordinates.
 
-In the following sections, we'll describe what I consider a target state: a workflow we can start building toward now - and that will likely become the default as incentives and tooling converge.
+Before we jump to a target state, it's worth asking: **how is it going?** What is the world actually pulling toward right now, and why?
+
+== How is it going?
+
+The transition is already underway, but it is being pulled from two directions.
+
+On one side, early adopters are disproportionately individuals experimenting solo. They optimize for *time-to-ship*, so the most demanded tools are the ones that help close an end-to-end loop: idea → plan → code → tests → pull request → deploy.
+
+This **market pull is not proof of optimality**. It is proof of demand: tools evolve toward what early adopters need first, even if the optimal workflow for larger teams remains more specialized and role-based.
+
+On the other side, teams adopt what can be shared.
+
+A useful pattern is **phase-specific agents** that slot into an existing workflow and leave shared artifacts:
+
+- AI code review that lives in the pull request (readable by the whole team).
+- CI/test summaries that turn logs into actionable reports.
+- QA/test generation that maps acceptance criteria to runnable scenarios.
+
+This creates a hybrid present: end-to-end agent loops for speed, and phase agents for coordination.
+
+In the following sections, we'll describe a target state we can start building toward now - and how two operating modes can coexist depending on risk, work type, and team culture.
 
 == Future of AI in Software Development
 
@@ -202,7 +222,9 @@ This creates an in-between state: AI exists, but it often sits "behind" a person
 
 #image("./images/current-team-work.jpg", width: 75%)
 #pagebreak()
-In the vision we're building toward, that routing flips. Tasks go to AI by default, producing shared context while creating intermediate artifacts (plans, code, tests, reports), with the help of humans who step in to set direction, make trade-offs, and take responsibility.
+In the vision we're building toward, routing doesn't just "flip" once. Instead, teams gain new routing options that become normal as tooling and incentives converge.
+
+Many tasks will go to AI by default, producing shared context while creating intermediate artifacts (plans, code, tests, reports). Humans step in to set direction, make trade-offs, and take responsibility.
 
 #blockquote[
   *Assigned agent to the ticket*
@@ -214,6 +236,21 @@ In this target state, manual edits and interventions - with or without AI - beco
 
 #image("./images/future-team-work.jpg", width: 75%)
 #pagebreak()
+
+=== Two operating modes: E2E owners vs Phase owners
+
+These modes coexist. Which one dominates depends on the work, the risk, and the culture.
+
+1. *E2E owners*
+   - One person owns a ticket end-to-end.
+   - They coordinate agents to move the work from idea to deployment.
+   - Optimizes for speed and reduced coordination overhead.
+
+2. *Phase owners*
+   - Ownership is split across workflow phases (spec, implementation, review, QA, release).
+   - Each phase owner uses specialized agents to maximize quality and throughput in that lane.
+   - Optimizes for depth, reliability, and consistent standards.
+
 == Product Team
 
 #blockquote[
