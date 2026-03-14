@@ -188,32 +188,32 @@ At the individual level, AI already makes a big difference - so much so that a s
 
 But on large projects that require many people, the impact is still mostly local: one person ships faster, while the team still coordinates the same way.
 
-What we are missing is workflow design at the team level.
+What we are missing is workflow design at the team level: explicit ownership, shared artifacts, clear gates, and escalation paths.
 
 To make AI a first-class participant, we need two explicit, shared mechanisms:
 
 - *Routing*: default ownership and handoff rules (human vs agent vs hybrid).
 - *Shared surfaces*: visible, reviewable artifacts that fit existing governance (tickets, PRs, CI, docs).
 
-Routing answers: when a unit of work enters the system, who picks it up first? Shared surfaces answer: where do the outputs land so the team can review and build on them?
+Together, they answer two practical questions: who starts the work, and where does the work show up for everyone else?
 
 Here's what that looks like in practice.
 
-A ticket is created with acceptance criteria and a rough risk tag. By default, an agent drafts a plan and opens a small, reviewable PR linked back to the ticket. A human reviewer focuses on trade-offs, scope, and failure modes, while a CI triage agent summarizes failures directly on the PR. Depending on risk, either an E2E owner carries it through, or a phase owner takes over the next lane.
+Example: a ticket is created with acceptance criteria and a rough risk tag. By default, an agent proposes a plan and opens a small PR linked back to the ticket. A human reviewer focuses on trade-offs, scope, and failure modes. When CI fails, the failure is summarized directly on the PR. Based on risk, either an end-to-end owner carries it through, or a phase owner takes over the next step.
 
-Before we jump to a target state, it's worth asking: **how is it going?** What adoption patterns are emerging right now, and why?
-
-== How is it going?
+== Where adoption is happening
 
 The transition is already underway, but it is moving along two adoption paths.
 
-On one path, early adopters are disproportionately individuals experimenting solo. They optimize for *time-to-ship*, so the most demanded tools are the ones that help close an end-to-end loop: idea → plan → code → tests → pull request (or equivalent) → deploy.
+Path 1 (solo builders): speed.
+
+Early adopters are disproportionately individuals experimenting solo. They optimize for *time-to-ship*, so the most demanded tools are the ones that help close an end-to-end loop: idea → plan → code → tests → pull request (or equivalent) → deploy.
 
 This **market pull is not proof of optimality**. It's proof of demand: early adopters buy what collapses the loop fastest.
 
-Teams, meanwhile, can't just optimize for speed. They also optimize for auditability, shared understanding, and blast-radius control - which is why adoption tends to favor tools that preserve accountability and fit existing approval structures.
+Path 2 (teams): governance and shareability.
 
-On the other path, teams adopt what can be shared.
+Teams can't just optimize for speed. They also optimize for auditability, shared understanding, and blast-radius control - which is why adoption tends to favor tools that preserve accountability and fit existing approval structures.
 
 A useful pattern is **phase-specific agents** that slot into an existing workflow and leave auditable artifacts:
 
@@ -221,7 +221,7 @@ A useful pattern is **phase-specific agents** that slot into an existing workflo
 - **CI triage agent:** turns failing logs into a short diagnosis and next actions, posted to the PR or ticket.
 - **QA agent:** converts acceptance criteria into runnable scenarios/tests, linked back to the ticket.
 
-So we get a hybrid present: end-to-end agent loops for speed on low-risk work, and phase-specific agents to make shared workflows less painful without rewriting how the team coordinates.
+So we get a hybrid present: end-to-end agent loops for speed on low-risk work, and phase-specific agents for coordination.
 
 The next step isn't one big flip to full automation. It's expanding the routing options teams can safely treat as normal.
 
