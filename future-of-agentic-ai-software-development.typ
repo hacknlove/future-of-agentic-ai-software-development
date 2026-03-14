@@ -184,28 +184,24 @@ One notable exception is code review: AI feedback often lives in a shared place 
 #pagebreak()
 == What's missing?
 
-At the individual level, AI already makes a big difference - so much so that a solo builder can sometimes ship an entire, non-trivial product with minimal human help.
+At the individual level, AI already makes a big difference - so much so that a solo builder can sometimes ship a non-trivial prototype, tool, or feature with minimal human help.
 
 But on large projects that require many people, the impact is still mostly local: one person ships faster, while the team still coordinates the same way.
 
-What we are missing is team-level workflow design.
+What we are missing is workflow design at the team level.
 
-Right now, AI sits behind individuals. People may write faster or review faster, but the team's coordination loop is largely unchanged. To make AI a first-class participant, we need two things that are explicit and shared:
+To make AI a first-class participant, we need two explicit, shared mechanisms:
 
-Routing and shared surfaces.
+- *Routing*: default ownership and handoff rules (human vs agent vs hybrid).
+- *Shared surfaces*: visible, reviewable artifacts that fit existing governance (tickets, PRs, CI, docs).
 
-Routing is about default ownership: when a unit of work enters the system, who picks it up first - a human, an agent, or a hybrid pair? Shared surfaces are where the outputs land so the team can actually review and build on them: tickets, pull requests, CI reports, docs.
-
-In other words:
-
-- **Routing:** default ownership and handoff rules (human vs agent vs hybrid).
-- **Shared surfaces:** visible, reviewable artifacts that fit existing governance (tickets, PRs, CI, docs).
+Routing answers: when a unit of work enters the system, who picks it up first? Shared surfaces answer: where do the outputs land so the team can review and build on them?
 
 Here's what that looks like in practice.
 
-A ticket is created. By default, an agent drafts a plan and opens a PR. A human reviewer focuses on trade-offs and risk, while a CI triage agent summarizes failures directly on the PR. Depending on risk, either an E2E owner pushes it through, or a phase owner takes over the next lane.
+A ticket is created with acceptance criteria and a rough risk tag. By default, an agent drafts a plan and opens a small, reviewable PR linked back to the ticket. A human reviewer focuses on trade-offs, scope, and failure modes, while a CI triage agent summarizes failures directly on the PR. Depending on risk, either an E2E owner carries it through, or a phase owner takes over the next lane.
 
-Before we jump to a target state, it's worth asking: **how is it going?** What is the world actually pulling toward right now, and why?
+Before we jump to a target state, it's worth asking: **how is it going?** What adoption patterns are emerging right now, and why?
 
 == How is it going?
 
@@ -215,7 +211,7 @@ On one path, early adopters are disproportionately individuals experimenting sol
 
 This **market pull is not proof of optimality**. It's proof of demand: early adopters buy what collapses the loop fastest.
 
-Teams, meanwhile, can't just optimize for speed. They also optimize for auditability, shared understanding, and blast-radius control.
+Teams, meanwhile, can't just optimize for speed. They also optimize for auditability, shared understanding, and blast-radius control - which is why adoption tends to favor tools that preserve accountability and fit existing approval structures.
 
 On the other path, teams adopt what can be shared.
 
@@ -243,9 +239,9 @@ This creates an in-between state: AI exists, but it often sits "behind" a person
 
 #image("./images/current-team-work.jpg", width: 75%)
 #pagebreak()
-In the vision we're building toward, routing doesn't just "flip" once. Instead, teams gain new routing options that become normal as tooling and incentives converge.
+In the vision we're building toward, routing does not flip from human-led to agent-led all at once. Teams gradually add new default paths they can trust: agent-first for some classes of work, human-first for others, and hybrid by design for the rest.
 
-Many tasks will start with an agent by default and produce reviewable intermediate artifacts (plans, diffs, tests, reports). Humans step in to set direction, make trade-offs, and take responsibility - especially where the work is novel, ambiguous, or high-risk.
+More tasks begin with an agent, but they don't disappear into a black box. They produce reviewable intermediate artifacts (plans, diffs, tests, reports). Humans step in to set direction, make trade-offs, and take responsibility - especially where the work is novel, ambiguous, or high-risk.
 
 The shift is less "humans stop editing" and more "humans stop starting from blank pages."
 
