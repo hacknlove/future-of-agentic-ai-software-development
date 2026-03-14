@@ -192,18 +192,14 @@ What we are missing is workflow design at the team level: explicit ownership, sh
 
 Two simple mechanisms do most of the work:
 
-- *Routing*: default ownership and handoff rules (human vs agent vs hybrid).
+- *Routing rules*: who starts the work and how it hands off (human vs agent vs hybrid).
 - *Shared surfaces*: where artifacts land so they're visible and reviewable inside existing governance (tickets, PRs, CI, docs).
 
-Together, they answer two practical questions: who starts the work, and where does the work show up for everyone else?
+Here’s what that looks like in practice.
 
-Here's what that looks like in practice.
+Example: a ticket is created with acceptance criteria and a rough risk tag (low/medium/high). By default, an agent proposes a plan and opens a small PR linked back to the ticket.
 
-Example: a ticket is created with acceptance criteria and a rough risk tag (low/medium/high).
-
-By default, an agent proposes a plan and opens a small PR linked back to the ticket. A human reviewer focuses on trade-offs, scope, and failure modes.
-
-For high-risk work, the default rule is simple: no merge without explicit human sign-off.
+A human reviewer focuses on trade-offs, scope, and failure modes. For high-risk work, the default rule is simple: no merge without explicit human sign-off.
 
 When CI fails, the failure is summarized directly on the PR. Based on risk, either an end-to-end owner carries it through, or a phase owner takes over the next step.
 
@@ -219,13 +215,13 @@ This **market pull is not proof of optimality**. It's proof of demand: early ado
 
 Path 2 (teams): governance and shareability.
 
-Teams can't just optimize for speed. They also optimize for auditability, shared understanding, and blast-radius control - which is why adoption tends to favor tools that preserve accountability and fit existing approval structures.
+Teams can’t just optimize for speed. They also optimize for auditability, shared understanding, and blast-radius control - which is why adoption tends to favor tools that preserve accountability and fit existing approval structures.
 
-The split isn't clean. Individuals also use phase agents, and teams also build end-to-end loops. The difference is what each environment optimizes for by default.
+The split isn’t clean. Individuals also use phase agents, and teams also build end-to-end loops. The difference is what each environment optimizes for by default.
 
-A "phase agent" is an agent that specializes in one workflow stage (review, CI triage, QA) and posts its output as a shared artifact.
+A phase agent specializes in one workflow stage (review, CI triage, QA) and posts its output as a shared artifact.
 
-A useful pattern is **phase-specific agents** that slot into an existing workflow and leave auditable artifacts:
+A useful pattern is phase-specific agents that slot into an existing workflow and leave auditable artifacts:
 
 - **PR review agent:** leaves review comments and suggested patches directly in the pull request.
 - **CI triage agent:** turns failing logs into a short diagnosis and next actions, posted to the PR or ticket.
@@ -233,9 +229,7 @@ A useful pattern is **phase-specific agents** that slot into an existing workflo
 
 So we get a hybrid present: end-to-end agent loops for speed on low-risk work, and phase-specific agents for coordination.
 
-The next step isn't one big flip to full automation. It's expanding the set of routing choices teams can treat as normal without increasing operational risk.
-
-For example: agent-first drafts that are allowed only for low-risk changes, or only within a scoped set of files.
+The next step isn't one big flip to full automation. It's expanding the set of routing choices teams can treat as normal without increasing operational risk - for example, agent-first drafts that are allowed only for low-risk changes, or only within a scoped set of files.
 
 In the following sections, we'll describe a target state we can start building toward now - and how two operating modes can coexist depending on risk, work type, and team culture.
 
