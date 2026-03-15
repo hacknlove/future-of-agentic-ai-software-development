@@ -1,6 +1,6 @@
 // fonts
 #let body-font = "Special Elite"
-#let header-font = "Oswald"
+#let header-font = "DejaVu Sans"
 #let monospace-font = ("Liberation Mono", "Consolas", "Courier New")
 
 // colors
@@ -354,7 +354,7 @@ Espero que esta visión alinee nuestra dirección estratégica y detone las conv
   rotate(
     -2deg,
     [
-      #set text(font: "Oswald", weight: "bold", fill: c-ink)
+      #set text(font: header-font, weight: "bold", fill: c-ink)
       Antonio Fernández Porrúa \
       #set text(font: "Special Elite", weight: "regular", size: 0.9em)
       antonio.porrua\@kodify.io
